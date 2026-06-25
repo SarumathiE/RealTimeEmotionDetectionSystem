@@ -1,0 +1,92 @@
+/* ---------- BODY ---------- */
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+    width: 70%;
+    margin: auto;
+    margin-top: 40px;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* ---------- HEADING ---------- */
+h2 {
+    text-align: center;
+    color: #38bdf8;
+}
+
+/* ---------- QUESTION BOX ---------- */
+.question-box {
+    background: #334155;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.question-box:hover {
+    background: #475569;
+}
+
+/* ---------- QUESTION TEXT ---------- */
+.question-box p {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* ---------- OPTIONS ---------- */
+label {
+    display: block;
+    padding: 6px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+label:hover {
+    background: #1e293b;
+}
+
+input[type="radio"] {
+    margin-right: 10px;
+}
+
+/* ---------- BUTTON ---------- */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+/* ---------- RESULT ---------- */
+#result {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 20px;
+    color: #facc15;
+}
+
+/* ---------- EMPTY MESSAGE ---------- */
+.empty-msg {
+    text-align: center;
+    font-size: 20px;
+    color: #f87171;
+}

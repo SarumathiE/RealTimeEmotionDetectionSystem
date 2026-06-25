@@ -1,0 +1,523 @@
+/* GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Orbitron:wght@500&display=swap');
+
+/* BODY */
+
+body{
+margin:0;
+font-family:Poppins;
+background:linear-gradient(135deg,#0f172a,#020617);
+color:white;
+text-align:center;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+nav h2{
+font-family:Orbitron;
+letter-spacing:2px;
+color:#38bdf8;
+}
+
+nav a{
+color:white;
+margin-left:30px;
+text-decoration:none;
+font-size:16px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+/* HERO SECTION */
+
+.hero{
+margin-top:120px;
+}
+
+.hero h1{
+font-size:60px;
+font-family:Orbitron;
+letter-spacing:3px;
+}
+
+.hero p{
+font-size:20px;
+color:#94a3b8;
+margin-top:10px;
+}
+
+/* BUTTON STYLE */
+
+button{
+padding:14px 35px;
+margin-top:20px;
+font-size:16px;
+background:linear-gradient(45deg,#22c55e,#4ade80);
+border:none;
+border-radius:30px;
+cursor:pointer;
+color:white;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 6px 15px rgba(0,0,0,0.4);
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 10px 20px rgba(0,0,0,0.6);
+}
+
+/* INPUT FIELDS */
+
+input{
+padding:12px;
+margin:10px;
+width:250px;
+border:none;
+border-radius:20px;
+outline:none;
+}
+
+/* LOGIN CARD */
+
+.login-box{
+background:rgba(255,255,255,0.08);
+padding:40px;
+border-radius:20px;
+width:300px;
+margin:120px auto;
+box-shadow:0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* MEETING VIDEO */
+
+video,img{
+margin-top:40px;
+border-radius:15px;
+
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+/* RECORDING INDICATOR */
+
+.record-indicator{
+position:fixed;
+top:20px;
+right:25px;
+background:red;
+color:white;
+padding:8px 18px;
+border-radius:20px;
+font-size:16px;
+font-weight:bold;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%{opacity:1;}
+50%{opacity:0.3;}
+100%{opacity:1;}
+}
+
+/* DASHBOARD */
+
+.dashboard{
+margin-top:80px;
+}
+
+canvas{
+background:white;
+border-radius:20px;
+padding:20px;
+margin-top:30px;
+}
+
+/* RECORDINGS PAGE */
+
+.video-container{
+width:700px;
+margin:30px auto;
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+
+.video-container video{
+width:100%;
+border-radius:10px;
+}
+
+/* DOWNLOAD BUTTON */
+
+.download-btn{
+display:inline-block;
+margin-top:10px;
+padding:10px 20px;
+background:#3b82f6;
+color:white;
+text-decoration:none;
+border-radius:20px;
+}
+
+/* LINK BOX */
+
+#link{
+margin-top:20px;
+padding:15px;
+background:rgba(255,255,255,0.08);
+border-radius:10px;
+display:inline-block;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:100px;
+padding:30px;
+background:#020617;
+color:#94a3b8;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+nav div{
+display:flex;
+gap:25px;
+}
+
+.contact p{
+font-size:18px;
+margin:10px;
+}
+
+.about{
+margin-top:80px;
+text-align:center;
+}
+
+.about-container{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+width:80%;
+margin:auto;
+margin-top:40px;
+}
+
+.about-box{
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+transition:0.3s;
+}
+
+.about-box:hover{
+transform:translateY(-8px);
+background:rgba(255,255,255,0.12);
+}
+
+.about-box h3{
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+.about-box p{
+color:#94a3b8;
+line-height:24px;
+}
+
+section{
+margin-top:40px;
+}
+
+.contact{
+margin-top:50px;
+}
+
+.contact-icons img{
+width:25px;
+height:25px;
+margin:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.contact-icons img:hover{
+transform:scale(1.1);
+}
+
+.features{
+text-align:center;
+margin-top:50px;
+}
+
+.feature-container{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:30px;
+}
+
+.feature-box{
+background:rgba(255,255,255,0.08);
+padding:20px;
+width:250px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.feature-box:hover{
+transform:translateY(-5px);
+}
+
+.feature-box h3{
+color:rgb(13, 168, 229);
+margin-bottom:10px;
+}
+
+.feature-box p{
+font-size:15px;
+color:#94a3b8;
+line-height:22px;
+}
+#recIndicator{
+position:fixed;
+top:20px;
+right:30px;
+background:red;
+color:white;
+padding:6px 14px;
+border-radius:6px;
+font-weight:bold;
+display:none;
+}
+
+canvas{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Dashboard Container */
+.dashboard {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Page Title */
+.dashboard h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 36px;
+    color: white; /* matches your dark background theme */
+}
+
+/* Each Section Box */
+.admin-section {
+    background: #1c1c1c; /* dark background to match project style */
+    padding: 20px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    color: white; /* text color matches your theme */
+}
+
+/* Section Titles */
+.admin-section h2 {
+    margin-top: 0;
+    color: #28a745; /* same as start-btn color */
+}
+
+/* Paragraph text inside sections */
+.admin-section p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #ccc; /* lighter text for contrast on dark background */
+}
+
+/* Buttons inside sections */
+.admin-section button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    margin-right: 10px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+}
+
+/* Color match existing button types */
+.admin-section button:nth-of-type(1) { background: #007bff; } /* Create Link - blue */
+.admin-section button:nth-of-type(2) { background: #28a745; } /* Start Recording - green */
+.admin-section button:nth-of-type(3) { background: #dc3545; } /* Stop Recording - red */
+.admin-section button:nth-of-type(4) { background: #6f42c1; } /* View Recordings - purple */
+
+.admin-section button:hover {
+    transform: scale(1.05);
+}
+
+/* Line separator between sections */
+hr {
+    border: 0;
+    border-top: 1px solid #444;
+    margin: 40px 0;
+}
+
+/* Input box for meeting link */
+#meetingLink {
+    font-size: 16px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background:#2c2c2c;
+    color:white;
+    padding:8px 10px;
+    width:350px;
+}
+
+/* 🔥 CHAT CONTAINER */
+.chat-container {
+    width: 400px;
+    margin: 30px auto;
+    background: #1e1e2f;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* 🔥 HEADER */
+.chat-container h3,
+.chat-header {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+/* 🔥 CHAT BOX (COMMON FOR BOTH) */
+#chat-box,
+#admin-chat-box {
+    height: 300px;
+    overflow-y: auto;
+    background: #121212;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* 🔥 MESSAGE STYLE */
+.msg {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 12px;
+    max-width: 70%;
+    font-size: 14px;
+    color: #ffffff;
+    word-wrap: break-word;
+}
+
+/* 🔥 LEFT MESSAGE (Admin view student / Student view admin) */
+.msg.left {
+    background: #3a3a3a;
+    text-align: left;
+}
+
+/* 🔥 RIGHT MESSAGE (Own message) */
+.msg.right {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    margin-left: auto;
+    text-align: right;
+}
+
+/* 🔥 MESSAGE TEXT */
+.msg span {
+    display: block;
+}
+
+/* 🔥 USERNAME */
+.msg small {
+    font-size: 10px;
+    opacity: 0.7;
+    margin-top: 3px;
+    display: block;
+}
+
+/* 🔥 INPUT AREA */
+.chat-input {
+    display: flex;
+    margin-top: 10px;
+}
+
+/* 🔥 INPUT BOX */
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+/* 🔥 BUTTON */
+.chat-input button {
+    padding: 10px 15px;
+    margin-left: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.chat-input button:hover {
+    background: #0072ff;
+}
+
+/* 🔥 SCROLLBAR (OPTIONAL NICE LOOK) */
+#chat-box::-webkit-scrollbar,
+#admin-chat-box::-webkit-scrollbar {
+    width: 5px;
+}
+
+#chat-box::-webkit-scrollbar-thumb,
+#admin-chat-box::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+#recIndicator {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    display: none;   /* default hidden */
+}
+#add{
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    margin: 0;
+    padding: 0;
+    color: white;
+    border-radius: 5px;
+}

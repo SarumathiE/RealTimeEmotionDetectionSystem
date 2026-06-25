@@ -1,0 +1,102 @@
+<h2>Online Test</h2>
+
+<div id="questions"></div>
+
+<button onclick="submitTest()">Submit</button>
+
+<h3 id="result"></h3>
+<link rel="stylesheet" href="{{ url_for('static', filename='test.css') }}">
+
+<script>
+let answers = {};
+let room = "{{room}}";
+
+console.log("ROOM:", room);
+
+// ✅ LOAD QUESTIONS
+fetch("/get_questions?room=" + room)
+.then(res=>res.json())
+.then(data=>{
+
+    console.log("DATA:", data); // 🔥 DEBUG
+
+    let qDiv = document.getElementById("questions");
+
+    data.forEach(q=>{
+
+        let div = document.createElement("div");
+
+        let optionsHTML = "";
+
+        // ✅ ONLY SHOW NON-EMPTY OPTIONS
+        if(q.A && q.A.trim() !== ""){
+            optionsHTML += `<label>
+                <input type="radio" name="q${q.id}" value="A"> ${q.A}
+            </label><br>`;
+        }
+
+        if(q.B && q.B.trim() !== ""){
+            optionsHTML += `<label>
+                <input type="radio" name="q${q.id}" value="B"> ${q.B}
+            </label><br>`;
+        }
+
+        if(q.C && q.C.trim() !== ""){
+            optionsHTML += `<label>
+                <input type="radio" name="q${q.id}" value="C"> ${q.C}
+            </label><br>`;
+        }
+
+        if(q.D && q.D.trim() !== ""){
+            optionsHTML += `<label>
+                <input type="radio" name="q${q.id}" value="D"> ${q.D}
+            </label><br>`;
+        }
+
+        div.innerHTML = `
+            <p><b>${q.question}</b></p>
+            ${optionsHTML}
+            <hr>
+        `;
+
+        qDiv.appendChild(div);
+    });
+});
+
+
+// ✅ SINGLE EVENT LISTENER
+document.addEventListener("change", function(e){
+
+    if(e.target.name && e.target.name.startsWith("q")){
+        let qid = e.target.name.replace("q","");
+        answers[qid] = e.target.value;
+    }
+});
+
+
+// ✅ SUBMIT TEST
+function submitTest(){
+
+    console.log("ANSWERS:", answers); // 🔥 DEBUG
+
+    fetch("/submit_test", {
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({
+            answers: answers,
+            room: room
+        })
+    })
+    .then(res=>res.json())
+    .then(data=>{
+
+        document.getElementById("result").innerText = 
+            "Score: " + data.score;
+
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Error submitting test ❌");
+    });
+}
+</script>

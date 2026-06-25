@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Live Meeting</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<nav>
+<h2>Emotion Classroom Meeting</h2>
+<a href="/">Home</a>
+</nav>
+
+<h1>Meeting ID : {{meeting_id}}</h1>
+
+<div class="video-box">
+<img src="/video" width="640">
+</div>
+
+<div id="recIndicator">● REC</div>
+
+<div style="width:600px;margin:auto;margin-top:40px">
+<h2>Emotion Analysis</h2>
+<canvas id="emotionChart"></canvas>
+<div class="chat-container">
+
+<h3>Live Chat</h3>
+
+<div id="chat-box"></div>
+
+<div class="chat-input">
+<input type="text" id="message" placeholder="Type message... 😊">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<button onclick="goTest()">📝 Start Test</button>
+
+<script>
+function goTest(){
+    window.location.href = "/test?room={{meeting_id}}";
+}
+</script>
+
+
+</div>
+
+<script>
+
+// ✅ CHART
+let ctx = document.getElementById("emotionChart").getContext("2d");
+
+let emotionChart = new Chart(ctx,{
+    type:"bar",
+    data:{
+        labels:["Happy","Sad","Angry","Surprise","Fear","Neutral"],
+        datasets:[{
+            label:"Emotion Count",
+            data:[0,0,0,0,0,0]
+        }]
+    },
+    options:{
+        responsive:true,
+        scales:{y:{beginAtZero:true}}
+    }
+});
+
+function updateChart(){
+    fetch("/stats")
+    .then(res=>res.json())
+    .then(data=>{
+        emotionChart.data.datasets[0].data=[
+            data.happy || 0,
+            data.sad || 0,
+            data.angry || 0,
+            data.surprise || 0,
+            data.fear || 0,
+            data.neutral || 0
+        ];
+        emotionChart.update();
+    })
+    .catch(err => console.error("Chart Error:", err));
+}
+setInterval(updateChart,2000);
+
+
+// ✅ ROOM
+let room = "{{ meeting_id }}";
+console.log("Student Room:", room);
+
+
+// ✅ SEND MESSAGE
+function sendMessage(){
+
+    let input = document.getElementById("message");
+    let msg = input.value;
+
+    if(msg.trim() === "") return;
+
+    fetch("/send_message", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            message: msg,
+            room: room
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log("Student Sent:", data);
+        loadMessages(); // 🔥 instant refresh
+    })
+    .catch(err => console.error("Send Error:", err));
+
+    input.value = "";
+}
+
+
+// ✅ LOAD MESSAGES (FULL FIX)
+function loadMessages(){
+
+    fetch(`/get_messages?room=${room}`)
+    .then(res => res.json())
+    .then(data => {
+
+        let chatBox = document.getElementById("chat-box");
+        chatBox.innerHTML = "";
+
+        data.forEach(msg => {
+
+            // 🔥 ADD HERE
+data.forEach(msg => {
+
+    let align = (msg.username === "Admin") ? "left" : "right";
+
+    let msgDiv = document.createElement("div");
+    msgDiv.className = "msg " + align;
+
+    msgDiv.innerHTML = `
+        <span>${msg.message}</span>
+        <small>${msg.username}</small>
+    `;
+
+    chatBox.appendChild(msgDiv);
+});  
+
+let msgDiv = document.createElement("div");
+            msgDiv.className = "msg " + align;
+
+            msgDiv.innerHTML = `
+                <span>${msg.message}</span>
+                <small>${msg.username}</small>
+            `;
+
+            chatBox.appendChild(msgDiv);
+        });
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+}
+
+// ✅ RECORD STATUS
+function checkRecordingStatus(){
+
+    fetch("/record_status")
+    .then(res => res.json())
+    .then(data => {
+
+        let rec = document.getElementById("recIndicator");
+
+        if(data.recording){
+            rec.style.display = "block";
+        } else {
+            rec.style.display = "none";
+        }
+    });
+}
+
+setInterval(checkRecordingStatus, 1000);
+
+data.forEach(msg => {
+
+    let align = (msg.username === "Admin") ? "left" : "right";
+
+    let msgDiv = document.createElement("div");
+    msgDiv.className = "msg " + align;
+
+    msgDiv.innerHTML = `
+        <span>${msg.message}</span>
+        <small>${msg.username}</small>
+    `;
+
+    chatBox.appendChild(msgDiv);
+});
+
+
+// 🔥 IMPORTANT
+
+// ✅ AUTO REFRESH
+setInterval(loadMessages,1000);
+setInterval(checkRecordingStatus,1000);
+
+</script>
+</body>
+</html>

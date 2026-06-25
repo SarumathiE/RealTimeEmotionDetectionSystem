@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Recordings</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>Emotion AI</h2>
+
+<a href="/dashboard">Dashboard</a>
+
+</nav>
+
+
+<h1>Saved Videos</h1>
+
+
+<div class="video-list">
+
+{% for video in videos %}
+
+<div class="video-box">
+
+<video width="400" controls>
+
+<source src="{{ url_for('static', filename='videos/' + video) }}">
+
+</video>
+
+<br><br>
+
+<button onclick="shareVideo('{{video}}')">Share</button>
+
+<a href="/download/{{video}}">
+<button>Download</button>
+</a>
+
+<a href="/delete/{{video}}">
+<button>Delete</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+<script>
+
+function shareVideo(video){
+
+let link=window.location.origin+"/static/videos/"+video
+
+navigator.clipboard.writeText(link)
+
+alert("Share link copied!")
+
+}
+
+</script>
+
+
+</body>
+
+</html>
